@@ -83,7 +83,7 @@ Table("notification", md, pk("notification_id"), fk("student_id", "student.stude
 
 def _seed(conn):
     """Load the project's INSERT statements, then add demo-only data so quizzes can be tried."""
-    script = (ROOT / "sql" / "seed_data.sql").read_text(encoding="utf-8-sig")
+    script = (ROOT / "seed_data.sql").read_text(encoding="utf-8-sig")
     for block in re.split(r"(?im)^\s*GO\s*$", script):
         if block.strip().upper().startswith("INSERT"):
             conn.exec_driver_sql(block.strip().rstrip(";"))
